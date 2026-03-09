@@ -89,7 +89,7 @@ class DataProcessor:
         aggregate = 0
 
         for row in tqdm(data_reader_gen):
-            if self.to_float(row[column_name]):
+            if self.to_float(row[column_name]) is not None:
                 aggregate += self.to_float(row[column_name])
 
         return aggregate
